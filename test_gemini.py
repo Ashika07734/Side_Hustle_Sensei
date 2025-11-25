@@ -20,8 +20,11 @@ def test_gemini_connection():
         model = genai.GenerativeModel('gemini-1.5-pro')
         chat = model.start_chat(history=[])
         
-        # Test message
-        response = chat.send_message("Hello! Can you help me with my budget?")
+        # Send a test question
+        print("Sending test question...")
+        response = chat.send_message("Hello! Can you help me find passive income opportunities?")
+        
+        # Print the response
         print("✅ Gemini API Connection Successful!")
         print("\nTest Response:")
         print(response.text)

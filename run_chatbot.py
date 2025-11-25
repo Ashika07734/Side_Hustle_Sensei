@@ -1,8 +1,8 @@
-from chatbot import SmartBudgetAIChatbot
+from chatbot import SideHustleSensei
 
 def main():
-    chatbot = SmartBudgetAIChatbot()
-    print("\n=== Smart Budget AI Chatbot ===\n")
+    chatbot = SideHustleSensei()
+    print("\n=== SideHustleSensei Chatbot ===\n")
     print("Type 'exit' or 'quit' to end the conversation\n")
     
     # Initial greeting
@@ -15,7 +15,7 @@ def main():
             
             # Check for exit command
             if user_input.lower() in ['exit', 'quit']:
-                print("\nBot: Thanks for using Smart Budget AI! Goodbye! 👋")
+                print("\nBot: Thanks for using SideHustleSensei! Goodbye! 👋")
                 break
             
             # Process input and get response

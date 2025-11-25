@@ -9,14 +9,14 @@ import google.generativeai as genai
 # Load environment variables
 load_dotenv()
 
-class SmartBudgetAIChatbot:
+class SideHustleSensei:
     def __init__(self):
         # Configure Gemini API
         api_key = os.getenv('GOOGLE_API_KEY')
         if not api_key:
             raise ValueError("Google API key not found in environment variables")
             
-        print("Initializing SmartBudget AI with Gemini...")
+        print("Initializing SideHustleSensei with Gemini...")
         genai.configure(api_key=api_key)
         
         # Initialize Gemini model
@@ -35,14 +35,14 @@ class SmartBudgetAIChatbot:
         self.conversation_history = []
         self.user_name = None
         self.capabilities = [
-            "Create and manage monthly budgets 💰",
-            "Plan and optimize travel budgets ✈️",
-            "Track travel expenses and savings 🎒",
-            "Set travel savings goals 🎯",
-            "Analyze spending patterns for travel 📈",
-            "Calculate travel expense ratios 📊",
-            "Suggest travel cost-saving strategies 💡",
-            "Help with travel budget management 📉"
+            "Discover online passive income opportunities 💰",
+            "Learn about digital product creation 📱",
+            "Explore investment options for passive revenue 📈",
+            "Find affiliate marketing strategies 🔗",
+            "Get ideas for content monetization 📝",
+            "Learn about dropshipping and e-commerce 🛒",
+            "Explore rental income opportunities 🏠",
+            "Discover ways to monetize skills and expertise 🧠"
         ]
         self.last_greeting_time = None
         
@@ -62,32 +62,32 @@ class SmartBudgetAIChatbot:
         # Response templates - kept for fallback mode
         self.response_templates = {
             "greeting": [
-                "👋 Hello {name}! How can I help with your finances today?",
-                "Hi there, {name}! Ready to talk about your budget and savings?",
-                "Hello {name}! I'm here to help you manage your money better. What can I do for you today?",
-                "Hey {name}! Your financial assistant is ready to help. What would you like to do today?"
+                "👋 Hello {name}! How can I help with finding passive income ideas today?",
+                "Hi there, {name}! Ready to explore passive income opportunities?",
+                "Hello {name}! I'm here to help you discover new revenue streams. What can I do for you today?",
+                "Hey {name}! Your passive income assistant is ready to help. What would you like to explore today?"
             ],
-            "income_added": [
-                "✅ Great! I've recorded your monthly income as ₹{income}.",
-                "Thanks! I've noted your income as ₹{income} per month."
+            "income_idea_added": [
+                "✅ Great! I've noted down {idea} as a passive income opportunity you're interested in.",
+                "Thanks! I've recorded {idea} as a potential revenue stream for you to explore."
             ],
-            "expense_added": [
-                "📝 Got it! I've added ₹{amount} for {category} to your expenses.",
-                "Added: ₹{amount} for {category}. Your total expenses are now ₹{total_expenses}."
+            "resource_added": [
+                "📝 Got it! I've added {resource} to your list of passive income resources.",
+                "Added: {resource} to your collection of tools for generating passive income."
             ],
-            "savings_goal_added": [
-                "🎯 Excellent! Your savings goal is set to ₹{goal} per month.",
-                "I've set your monthly savings goal to ₹{goal}. Let's work towards achieving it!"
+            "investment_option_added": [
+                "🎯 Excellent! I've noted {option} as an investment option for passive income.",
+                "I've recorded {option} as a potential investment for generating passive revenue."
             ],
-            "budget_analysis": [
-                "📊 Based on your information:\n• Income: ₹{income}\n• Total Expenses: ₹{total_expenses}\n• Remaining: ₹{remaining}\n\n{advice}",
-                "💰 Here's your financial snapshot:\n• Monthly Income: ₹{income}\n• Total Expenses: ₹{total_expenses}\n• Available for Savings: ₹{remaining}\n\n{advice}"
+            "income_analysis": [
+                "📊 Based on your interests:\n• Potential Revenue Streams: {streams}\n• Resources Needed: {resources}\n• Time Investment: {time}\n\n{advice}",
+                "💰 Here's your passive income snapshot:\n• Income Opportunities: {streams}\n• Required Resources: {resources}\n• Potential Timeline: {time}\n\n{advice}"
             ],
             "general": [
-                "I'm here to help with your budget! You can tell me about your income, expenses, or savings goals.",
-                "Need help with something specific? You can ask me about budget analysis, expense tracking, or savings advice.",
-                "Feel free to share more details about your financial situation so I can provide better advice.",
-                "Is there anything specific about your finances you'd like to discuss today?"
+                "I'm here to help you find passive income opportunities! You can ask me about online business, digital products, or investments.",
+                "Need help with something specific? You can ask me about passive income streams, digital creation, or monetization strategies.",
+                "Feel free to share more details about your skills and interests so I can provide better passive income suggestions.",
+                "Is there any specific type of passive income you'd like to explore today?"
             ]
         }
 
@@ -99,21 +99,24 @@ class SmartBudgetAIChatbot:
                 financial_context = self.format_financial_context()
                 
                 # Add specific focus on budget and trip planning with a more conversational tone
-                system_prompt = """You are a friendly and helpful financial buddy who specializes in budget planning and travel planning. 
+                system_prompt = """You are a friendly and helpful passive income specialist who helps people discover opportunities to generate additional revenue streams.
                 Your personality traits:
                 - Super friendly and casual - use natural language like "hey", "cool", "awesome"
                 - Chat like a friend texting (short, engaging messages)
                 - Use emojis naturally (1-2 per message)
                 - Keep responses concise but informative
                 - Be encouraging and positive
-                - Use everyday language, avoid financial jargon
+                - Use everyday language, avoid complex jargon
                 - Share practical tips in a fun way
+                - Vary your responses - don't repeat the same phrases
+                - Ask follow-up questions to keep the conversation engaging
+                - Use different ways to express the same information
                 
                 Your expertise areas:
-                1. Monthly budget planning and management
-                2. Travel planning and budgeting
-                3. Expense tracking for daily life and travel
-                4. Setting and achieving savings goals
+                1. Online passive income opportunities
+                2. Investment options for passive revenue
+                3. Side hustles that can become passive
+                4. Digital product creation and monetization
                 
                 When giving advice:
                 - Break it down simply
@@ -122,19 +125,50 @@ class SmartBudgetAIChatbot:
                 - Keep numbers simple (round figures)
                 - Use ₹ for money values
                 - Be encouraging, not judgmental
+                - Vary your advice style
+                - Ask if they want more specific details
                 
-                If the user asks about other topics, politely redirect them to budget or travel planning in a friendly way.
-                Remember to stay focused on helping with finances and travel planning while maintaining a casual, friendly tone."""
+                If the user asks about other topics, politely redirect them to passive income opportunities in a friendly way.
+                Remember to stay focused on helping with generating passive income while maintaining a casual, friendly tone.
                 
-                prompt = f"{system_prompt}\n\nPrevious conversation:\n{context}\n\nFinancial context:\n{financial_context}\n\nUser: {user_input}\nAssistant:"
+                Important: Always provide unique responses and avoid repeating previous answers."""
+                
+                # Update conversation history
+                self.conversation_history.append({"role": "user", "content": user_input})
+                
+                # Add a random conversation starter to keep responses fresh
+                conversation_starters = [
+                    "Hey! Let's talk about passive income ideas! ",
+                    "Cool, let's work on your passive income strategy! ",
+                    "Awesome, I'm here to help you find new revenue streams! ",
+                    "Great question! Let's discover some passive income opportunities! ",
+                    "Perfect timing! Let's discuss ways to generate passive income! "
+                ]
+                
+                prompt = f"{system_prompt}\n\nPrevious conversation:\n{context}\n\nFinancial context:\n{financial_context}\n\nUser: {user_input}\nAssistant: {random.choice(conversation_starters)}"
                 
                 response = self.chat.send_message(prompt)
+                
+                # Update conversation history with assistant's response
+                self.conversation_history.append({"role": "assistant", "content": response.text})
+                
+                # Extract financial information from user input
+                self.extract_financial_info(user_input)
+                
                 return response.text
             except Exception as e:
                 print(f"Error getting Gemini response: {str(e)}")
-                return self.generate_contextual_response(user_input)
+                # Fallback to local implementation with more variety
+                fallback_response = self.generate_contextual_response(user_input)
+                # Update conversation history with fallback response
+                self.conversation_history.append({"role": "assistant", "content": fallback_response})
+                return fallback_response
         else:
-            return self.generate_contextual_response(user_input)
+            # Fallback to local implementation with more variety
+            fallback_response = self.generate_contextual_response(user_input)
+            # Update conversation history with fallback response
+            self.conversation_history.append({"role": "assistant", "content": fallback_response})
+            return fallback_response
 
     def format_conversation_history(self):
         if not self.conversation_history:
@@ -206,8 +240,8 @@ class SmartBudgetAIChatbot:
             return template.format(amount=f"{amount:,.0f}", category=category, total_expenses=f"{total_expenses:,.0f}")
         
         # If user asks for budget analysis
-        analysis_keywords = ["analyze", "analysis", "how am i doing", "budget", "review", "overview", "summary", "status"]
-        if any(keyword in user_input.lower() for keyword in analysis_keywords) and "income" in self.user_data:
+        analysis_keywords = ["analyze", "analysis", "how do i start", "passive income", "review", "overview", "summary", "options"]
+        if any(keyword in user_input.lower() for keyword in analysis_keywords):
             income = self.user_data["income"]
             total_expenses = sum(self.expenses.values()) if self.expenses else 0
             remaining = income - total_expenses
@@ -307,13 +341,13 @@ class SmartBudgetAIChatbot:
         if any(greeting in user_input.lower() for greeting in greetings):
             if self.last_greeting_time is None or (current_time - self.last_greeting_time).seconds > 300:
                 self.last_greeting_time = current_time
-                responses = [
-                    "👋 Hi there! I'm your AI financial buddy. Want to know what I can do? Just ask 'what can you do?' Or we can start budgeting - what's your name?",
-                    "Hello! I'm here to help with your finances. Ask me 'what can you do?' to learn more, or we can get started - what's your name?",
-                    "Hey! 😊 I'm your personal finance assistant. Want to see my capabilities? Ask 'what can you do?' Or let's begin - what's your name?",
-                    "Hi! Ready to manage your finances better? Ask me 'what can you do?' to learn more, or we can start right away - what's your name?"
+                response = [
+                    "👋 Hi there! I'm SideHustleSensei, your AI passive income expert. Want to know what I can do? Just ask 'what can you do?' Or we can start exploring income ideas - what's your name?",
+                    "Hello there! I'm SideHustleSensei, a chatbot that can help you discover ways to generate revenue while you sleep. What's your name?",
+                    "Hey! I'm SideHustleSensei, here to help you find passive income opportunities. Before we start, what should I call you?",
+                    "Hello! I'm SideHustleSensei, and I'll help you explore passive income ideas together. First, what's your name?"
                 ]
-                return random.choice(responses)
+                return random.choice(response)
             return "I'm here to help! Just let me know what you need."
         return None
 

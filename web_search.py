@@ -35,27 +35,27 @@ def get_financial_advice(query):
 
 def get_fallback_advice(query):
     # Provide relevant fallback advice based on the query type
-    if 'savings' in query.lower():
-        return """• Create a detailed monthly budget and track all expenses
-• Use automatic transfers to your savings account
-• Look for ways to reduce recurring bills
-• Consider a side hustle for additional income
-• Use the 50/30/20 budgeting rule"""
+    if 'online' in query.lower() or 'digital' in query.lower():
+        return """• Create and sell digital products like ebooks or courses
+• Start a blog with affiliate marketing
+• Create a YouTube channel with monetization
+• Develop a mobile app or web application
+• Consider selling stock photos or digital art"""
     elif 'investment' in query.lower():
-        return """• Consider mutual funds for long-term wealth creation
-• Explore fixed deposits for stable returns
-• Look into government savings schemes
-• Diversify your investment portfolio
-• Start with systematic investment plans (SIPs)"""
-    elif 'expense' in query.lower():
-        return """• Review and cancel unnecessary subscriptions
-• Use budgeting apps to track expenses
-• Look for cheaper alternatives for regular purchases
-• Consider bulk buying for regular items
-• Use cashback and reward programs"""
+        return """• Explore dividend-paying stocks for passive income
+• Consider real estate investment trusts (REITs)
+• Look into peer-to-peer lending platforms
+• Invest in high-yield bonds or ETFs
+• Consider automated robo-advisors for hands-off investing"""
+    elif 'side hustle' in query.lower():
+        return """• Start a dropshipping e-commerce store
+• Become an affiliate marketer for products you use
+• Create an online course teaching your skills
+• Rent out a spare room or property
+• Write and self-publish books on Amazon KDP"""
     else:
-        return """• Track all income and expenses meticulously
-• Set realistic financial goals
-• Build an emergency fund
-• Avoid unnecessary debt
-• Invest in your financial education""" 
+        return """• Identify your skills and interests for monetization
+• Start small with low-investment opportunities
+• Automate and scale successful ventures
+• Diversify across multiple passive income streams
+• Continuously learn and adapt to market trends""" 

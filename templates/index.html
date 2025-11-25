@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Budget AI Chatbot</title>
+    <title>SideHustleSensei</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-blue: #4A90E2;
-            --primary-red: #E74C3C;
-            --primary-green: #2ECC71;
-            --primary-yellow: #F1C40F;
+            --primary-purple: #6B21A8;
+            --primary-light-purple: #9333EA;
+            --primary-light: #F5EEFF;
+            --primary-dark: #4A1D96;
+            --accent-color: #A855F7;
+        }
+        
+        body {
+            background-color: var(--primary-light);
+            font-family: 'Poppins', sans-serif;
         }
         
         .chat-container {
@@ -24,67 +31,116 @@
             gap: 1rem;
         }
         
-        .pie-chart-logo {
+        .logo {
             width: 40px;
             height: 40px;
-            border-radius: 50%;
-            background: conic-gradient(
-                #4A90E2 0deg 180deg,
-                #E74C3C 180deg 270deg,
-                #2ECC71 270deg 360deg
-            );
             position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         
-        .pie-chart-logo::after {
-            content: '$';
+        .logo-shield {
+            width: 36px;
+            height: 36px;
+            background-color: white;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo-shield-inner {
+            width: 28px;
+            height: 28px;
+            background-color: var(--primary-purple);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-shield-inner::after {
+            content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #F1C40F;
-            font-weight: bold;
-            font-size: 1.2rem;
+            width: 28px;
+            height: 14px;
+            background-color: var(--primary-purple);
+            bottom: 0;
+        }
+        
+        .logo-decoration {
+            position: absolute;
+            font-size: 10px;
+            color: white;
+        }
+        
+        .logo-decoration-top {
+            top: -14px;
+        }
+        
+        .logo-decoration-bottom {
+            bottom: -14px;
+        }
+        
+        .logo-decoration-left {
+            left: -14px;
+        }
+        
+        .logo-decoration-right {
+            right: -14px;
         }
 
         .user-message {
-            background-color: #4A90E2;
+            background-color: var(--primary-purple);
             color: white;
         }
 
         .bot-message {
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-left: 4px solid #2ECC71;
+            border-left: 4px solid var(--primary-light-purple);
         }
 
         .send-button {
-            background-color: #4A90E2;
+            background-color: var(--primary-purple);
             transition: all 0.3s ease;
         }
 
         .send-button:hover {
-            background-color: #357ABD;
+            background-color: var(--primary-dark);
         }
 
         .header-gradient {
-            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-dark) 100%);
         }
     </style>
 </head>
 <body class="bg-gray-50">
     <div class="container mx-auto px-4 py-8">
         <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Creator Info -->
+            <div class="bg-purple-800 px-4 py-1 text-xs text-purple-100 rounded-t-xl flex items-center">
+                <span>Created by: Akshat Kumar 12313644 · Kashish Kumari 12311829 · Rishav Kumar 12326151</span>
+            </div>
+            
             <!-- Header -->
             <div class="header-gradient p-6 flex items-center justify-between">
                 <div class="logo-section">
-                    <div class="pie-chart-logo"></div>
+                    <div class="logo">
+                        <span class="logo-decoration logo-decoration-left">◇</span>
+                        <span class="logo-decoration logo-decoration-right">◇</span>
+                        <div class="logo-shield">
+                            <div class="logo-shield-inner"></div>
+                        </div>
+                        <span class="logo-decoration logo-decoration-bottom">≈</span>
+                    </div>
                     <div>
-                        <h1 class="text-2xl font-bold text-white">Smart Budget AI</h1>
-                        <p class="text-sm text-blue-100">Your Intelligent Financial Advisor</p>
+                        <h1 class="text-2xl font-bold text-white">SideHustleSensei</h1>
+                        <p class="text-sm text-purple-100">Discover New Revenue Streams</p>
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <span class="px-3 py-1 bg-green-500 text-white rounded-full text-sm">Live</span>
+                    <span class="px-3 py-1 bg-purple-300 text-purple-900 font-medium rounded-full text-sm">Live</span>
                 </div>
             </div>
 
@@ -100,10 +156,10 @@
                 <form id="chatForm" class="flex space-x-4">
                     <input type="text" 
                            id="userInput" 
-                           class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                           placeholder="Ask me about your finances...">
+                           class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500"
+                           placeholder="Ask me about passive income ideas...">
                     <button type="submit" 
-                            class="send-button text-white px-8 py-3 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 ease-in-out">
+                            class="send-button text-white px-8 py-3 rounded-xl hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 ease-in-out">
                         Send
                     </button>
                 </form>
@@ -177,12 +233,12 @@
         
         // Add initial greeting
         window.addEventListener('load', () => {
-            addMessage('bot', 'Hey there! 👋 I\'m Fin, your money-savvy friend!\n\n' +
+            addMessage('bot', 'Hey there! 👋 I\'m SideHustleSensei, your passive income expert!\n\n' +
                       'I love chatting about:\n' +
-                      '💰 Smart ways to save\n' +
-                      '🎯 Cool budget tricks\n' +
-                      '💡 Making your money work harder\n\n' +
-                      'What\'s on your mind? Let\'s chat about your money goals! 😊');
+                      '💰 Online income opportunities\n' +
+                      '📱 Digital products that earn while you sleep\n' +
+                      '📈 Smart passive investment strategies\n\n' +
+                      'What kind of side hustle are you interested in? Let\'s chat! 😊');
         });
     </script>
 </body>

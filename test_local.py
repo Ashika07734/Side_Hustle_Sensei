@@ -1,8 +1,8 @@
-from chatbot import SmartBudgetAIChatbot
+from chatbot import SideHustleSensei
 
 def test_chatbot():
     # Initialize the chatbot
-    bot = SmartBudgetAIChatbot()
+    bot = SideHustleSensei()
     
     # Test greeting
     response = bot.get_ai_response("Hi there! My name is John")
@@ -30,6 +30,13 @@ def test_chatbot():
     # Test general question
     response = bot.get_ai_response("What should I do to improve my finances?")
     print("\nResponse to general question:", response)
+    
+    # Test specific queries
+    print("\n--- Testing Specific Queries ---\n")
+    
+    response = bot.get_ai_response("Can you suggest passive income ideas?")
+    print(f"Query: Can you suggest passive income ideas?")
+    print(f"Response: {response}")
 
 if __name__ == "__main__":
     test_chatbot() 

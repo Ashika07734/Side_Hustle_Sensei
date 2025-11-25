@@ -1,15 +1,19 @@
-# SmartBudgetAI
+# SideHustleSensei
 
 ## Overview
 
-SmartBudgetAI is a financial assistant chatbot designed to help users in India manage their income, expenses, and savings goals efficiently. The chatbot provides personalized financial advice and bank policy recommendations based on the user's financial data.
+SideHustleSensei is an AI chatbot designed to help users discover and explore various passive income opportunities. The chatbot provides personalized recommendations for generating additional revenue streams through online businesses, investments, and digital products.
 
 ## Features
 
-- User input collection for monthly income and expenses
-- Budget analysis and suggestions for savings
-- Cost-cutting recommendations if expenses exceed income
-- Recommendations for Indian bank policies based on savings potential
+- Discover online passive income opportunities
+- Learn about digital product creation
+- Explore investment options for passive revenue
+- Find affiliate marketing strategies
+- Get ideas for content monetization
+- Learn about dropshipping and e-commerce
+- Explore rental income opportunities
+- Discover ways to monetize skills and expertise
 
 ## Setup Instructions
 

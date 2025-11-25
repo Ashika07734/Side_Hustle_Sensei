@@ -1,10 +1,10 @@
 from flask import Flask, request, jsonify, render_template
-from chatbot import SmartBudgetAIChatbot
+from chatbot import SideHustleSensei
 from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
-chatbot = SmartBudgetAIChatbot()
+chatbot = SideHustleSensei()
 
 @app.route('/')
 def home():

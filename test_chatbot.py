@@ -1,33 +1,35 @@
 import os
 from dotenv import load_dotenv
 import google.generativeai as genai
-from chatbot import SmartBudgetAIChatbot
+from chatbot import SideHustleSensei
+import unittest
+import json
 
 def test_chatbot():
     # Initialize the chatbot
-    chatbot = SmartBudgetAIChatbot()
+    chatbot = SideHustleSensei()
     
     # Test scenarios
     test_cases = [
         {
             "scenario": "Initial Greeting",
-            "input": "Hello! I need help with my budget."
+            "input": "Hello! I need ideas for passive income."
         },
         {
-            "scenario": "Income Information",
-            "input": "I earn ₹50,000 per month from my job."
+            "scenario": "Online Opportunities",
+            "input": "What are some online passive income opportunities?"
         },
         {
-            "scenario": "Expense Tracking",
-            "input": "My monthly expenses are: Rent ₹15,000, Food ₹8,000, Transport ₹3,000"
+            "scenario": "Digital Products",
+            "input": "How can I create digital products that generate passive income?"
         },
         {
-            "scenario": "Savings Goal",
-            "input": "I want to save ₹20,000 per month for a house down payment."
+            "scenario": "Investment Options",
+            "input": "What investment options provide good passive income?"
         },
         {
-            "scenario": "Financial Advice",
-            "input": "Can you analyze my spending and give me advice?"
+            "scenario": "Skill Monetization",
+            "input": "How can I monetize my skills to create passive income?"
         }
     ]
     
@@ -44,6 +46,10 @@ def test_chatbot():
             print(f"❌ Error: {str(e)}\n")
         
         print("-" * 50 + "\n")
+
+class TestChatbot(unittest.TestCase):
+    def setUp(self):
+        self.chatbot = SideHustleSensei()
 
 if __name__ == "__main__":
     test_chatbot() 
